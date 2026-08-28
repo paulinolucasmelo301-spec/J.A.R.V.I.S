@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -17,22 +18,79 @@
 
         <p class="status">● SISTEMA ONLINE</p>
 
-        <div class="chat">
+        <div class="chat" id="chat">
 
-            <p>Olá, senhor. J.A.R.V.I.S. online.</p>
+            <p>
+                <strong>J.A.R.V.I.S.:</strong>
+                Olá, senhor. J.A.R.V.I.S. online.
+            </p>
+
+        </div>
+
+        <div class="input-area">
 
             <input
                 type="text"
+                id="command"
                 placeholder="Digite um comando..."
+                autocomplete="off"
             >
 
-            <br>
-
-            <button>ENVIAR</button>
+            <button onclick="sendCommand()">
+                ENVIAR
+            </button>
 
         </div>
 
     </div>
 
+    <script>
+
+        function sendCommand() {
+
+            const input = document.getElementById("command");
+            const chat = document.getElementById("chat");
+
+            const command = input.value.trim();
+
+            if (command === "") {
+                return;
+            }
+
+            // Mostra o comando do usuário
+            const userMessage = document.createElement("p");
+
+            userMessage.innerHTML =
+                "<strong>Senhor:</strong> " + command;
+
+            chat.appendChild(userMessage);
+
+            // Resposta temporária do J.A.R.V.I.S.
+            const jarvisMessage = document.createElement("p");
+
+            jarvisMessage.innerHTML =
+                "<strong>J.A.R.V.I.S.:</strong> Comando recebido, senhor.";
+
+            chat.appendChild(jarvisMessage);
+
+            // Limpa o campo
+            input.value = "";
+
+            // Mantém o chat na parte inferior
+            chat.scrollTop = chat.scrollHeight;
+        }
+
+        // Permite enviar pressionando Enter
+        document.getElementById("command").addEventListener("keydown", function(event) {
+
+            if (event.key === "Enter") {
+                sendCommand();
+            }
+
+        });
+
+    </script>
+
 </body>
+
 </html>
