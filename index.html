@@ -12,22 +12,106 @@
 
 <body>
 
-    <div class="container">
+    <!-- Partículas -->
+    <div class="particles"></div>
 
-        <h1>J.A.R.V.I.S.</h1>
+    <!-- HUD superior -->
+    <header class="hud-top">
+        <div>J.A.R.V.I.S.</div>
+        <div class="online">● ONLINE</div>
+    </header>
 
-        <p class="status">● SISTEMA ONLINE</p>
+    <main>
 
-        <div class="chat" id="chat">
+        <!-- Painel esquerdo -->
+        <section class="panel left-panel">
+            <h2>SYSTEM</h2>
 
+            <div class="data">
+                <span>CORE</span>
+                <strong>ONLINE</strong>
+            </div>
+
+            <div class="data">
+                <span>POWER</span>
+                <strong>98%</strong>
+            </div>
+
+            <div class="data">
+                <span>NETWORK</span>
+                <strong>CONNECTED</strong>
+            </div>
+
+            <div class="data">
+                <span>SECURITY</span>
+                <strong>ACTIVE</strong>
+            </div>
+        </section>
+
+
+        <!-- Núcleo central -->
+        <section class="core-area">
+
+            <div class="ring ring-1"></div>
+            <div class="ring ring-2"></div>
+            <div class="ring ring-3"></div>
+            <div class="ring ring-4"></div>
+
+            <div class="core">
+                <div class="core-inner"></div>
+            </div>
+
+            <div class="core-label">
+                J.A.R.V.I.S.
+                <span>CORE SYSTEM</span>
+            </div>
+
+        </section>
+
+
+        <!-- Painel direito -->
+        <section class="panel right-panel">
+
+            <h2>DIAGNOSTICS</h2>
+
+            <div class="graph">
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+                <div></div>
+            </div>
+
+            <p>PROCESSING</p>
+
+            <div class="progress">
+                <span></span>
+            </div>
+
+            <p>AI CORE STABILITY</p>
+
+            <div class="progress">
+                <span></span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- Área de comando -->
+    <section class="command-area">
+
+        <div id="chat">
             <p>
                 <strong>J.A.R.V.I.S.:</strong>
-                Olá, senhor. J.A.R.V.I.S. online.
+                Olá, senhor. Todos os sistemas estão operacionais.
             </p>
-
         </div>
 
-        <div class="input-area">
+        <div class="command-box">
 
             <input
                 type="text"
@@ -37,12 +121,22 @@
             >
 
             <button onclick="sendCommand()">
-                ENVIAR
+                EXECUTAR
+            </button>
+
+            <button onclick="voiceCommand()" class="voice">
+                🎙 VOZ
             </button>
 
         </div>
 
-    </div>
+    </section>
+
+
+    <footer>
+        ARTIFICIAL INTELLIGENCE SYSTEM • J.A.R.V.I.S.
+    </footer>
+
 
     <script>
 
@@ -53,41 +147,64 @@
 
             const command = input.value.trim();
 
-            if (command === "") {
-                return;
-            }
+            if (command === "") return;
 
-            // Mostra o comando do usuário
             const userMessage = document.createElement("p");
 
             userMessage.innerHTML =
-                "<strong>Senhor:</strong> " + command;
+                "<strong>SENHOR:</strong> " + command;
 
             chat.appendChild(userMessage);
 
-            // Resposta temporária do J.A.R.V.I.S.
-            const jarvisMessage = document.createElement("p");
+            const response = document.createElement("p");
 
-            jarvisMessage.innerHTML =
+            response.innerHTML =
                 "<strong>J.A.R.V.I.S.:</strong> Comando recebido, senhor.";
 
-            chat.appendChild(jarvisMessage);
+            chat.appendChild(response);
 
-            // Limpa o campo
             input.value = "";
 
-            // Mantém o chat na parte inferior
             chat.scrollTop = chat.scrollHeight;
         }
 
-        // Permite enviar pressionando Enter
-        document.getElementById("command").addEventListener("keydown", function(event) {
 
-            if (event.key === "Enter") {
-                sendCommand();
+        document.getElementById("command")
+            .addEventListener("keydown", function(event) {
+
+                if (event.key === "Enter") {
+                    sendCommand();
+                }
+
+            });
+
+
+        function voiceCommand() {
+
+            if (!("webkitSpeechRecognition" in window)) {
+
+                alert("Reconhecimento de voz não disponível neste navegador.");
+                return;
+
             }
 
-        });
+            const recognition = new webkitSpeechRecognition();
+
+            recognition.lang = "pt-BR";
+            recognition.start();
+
+            recognition.onresult = function(event) {
+
+                const text =
+                    event.results[0][0].transcript;
+
+                document.getElementById("command").value = text;
+
+                sendCommand();
+
+            };
+
+        }
 
     </script>
 
