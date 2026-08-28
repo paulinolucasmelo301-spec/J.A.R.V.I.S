@@ -5,127 +5,180 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>J.A.R.V.I.S.</title>
+    <title>J.A.R.V.I.S. — Artificial Intelligence</title>
 
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- Partículas -->
+    <!-- Fundo holográfico -->
+    <div class="grid"></div>
+    <div class="scanline"></div>
     <div class="particles"></div>
 
-    <!-- HUD superior -->
-    <header class="hud-top">
-        <div>J.A.R.V.I.S.</div>
-        <div class="online">● ONLINE</div>
+    <!-- Cabeçalho -->
+    <header class="top-hud">
+        <div class="brand">
+            J.A.R.V.I.S.
+            <span>ARTIFICIAL INTELLIGENCE</span>
+        </div>
+
+        <div class="system-status">
+            <span class="status-light"></span>
+            SYSTEM ONLINE
+        </div>
     </header>
 
+
+    <!-- HUD PRINCIPAL -->
     <main>
 
-        <!-- Painel esquerdo -->
-        <section class="panel left-panel">
-            <h2>SYSTEM</h2>
+        <!-- Informações esquerda -->
+        <aside class="hud-panel left">
 
-            <div class="data">
+            <div class="panel-title">
+                SYSTEM STATUS
+            </div>
+
+            <div class="metric">
                 <span>CORE</span>
                 <strong>ONLINE</strong>
             </div>
 
-            <div class="data">
-                <span>POWER</span>
-                <strong>98%</strong>
+            <div class="metric">
+                <span>PROCESSING</span>
+                <strong>87%</strong>
             </div>
 
-            <div class="data">
+            <div class="metric">
+                <span>MEMORY</span>
+                <strong>64%</strong>
+            </div>
+
+            <div class="metric">
+                <span>SECURITY</span>
+                <strong>ACTIVE</strong>
+            </div>
+
+            <div class="signal">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+        </aside>
+
+
+        <!-- NÚCLEO -->
+        <section class="core-system">
+
+            <div class="orbit orbit-1"></div>
+            <div class="orbit orbit-2"></div>
+            <div class="orbit orbit-3"></div>
+            <div class="orbit orbit-4"></div>
+
+            <div class="target-ring">
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+
+            <div class="core">
+
+                <div class="core-glow"></div>
+
+                <div class="core-center">
+                    <span>J</span>
+                </div>
+
+            </div>
+
+            <div class="core-info">
+                <strong>J.A.R.V.I.S.</strong>
+                <span>CORE ACTIVE</span>
+            </div>
+
+        </section>
+
+
+        <!-- Informações direita -->
+        <aside class="hud-panel right">
+
+            <div class="panel-title">
+                DIAGNOSTICS
+            </div>
+
+            <div class="graph">
+
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+                <i></i>
+
+            </div>
+
+            <div class="metric">
                 <span>NETWORK</span>
                 <strong>CONNECTED</strong>
             </div>
 
-            <div class="data">
-                <span>SECURITY</span>
-                <strong>ACTIVE</strong>
-            </div>
-        </section>
-
-
-        <!-- Núcleo central -->
-        <section class="core-area">
-
-            <div class="ring ring-1"></div>
-            <div class="ring ring-2"></div>
-            <div class="ring ring-3"></div>
-            <div class="ring ring-4"></div>
-
-            <div class="core">
-                <div class="core-inner"></div>
+            <div class="metric">
+                <span>UPTIME</span>
+                <strong>99.9%</strong>
             </div>
 
-            <div class="core-label">
-                J.A.R.V.I.S.
-                <span>CORE SYSTEM</span>
+            <div class="metric">
+                <span>THREAT LEVEL</span>
+                <strong>LOW</strong>
             </div>
 
-        </section>
-
-
-        <!-- Painel direito -->
-        <section class="panel right-panel">
-
-            <h2>DIAGNOSTICS</h2>
-
-            <div class="graph">
-                <div></div>
-                <div></div>
-                <div></div>
-                <div></div>
-                <div></div>
-                <div></div>
-                <div></div>
-            </div>
-
-            <p>PROCESSING</p>
-
-            <div class="progress">
-                <span></span>
-            </div>
-
-            <p>AI CORE STABILITY</p>
-
-            <div class="progress">
-                <span></span>
-            </div>
-
-        </section>
+        </aside>
 
     </main>
 
 
-    <!-- Área de comando -->
-    <section class="command-area">
+    <!-- TERMINAL -->
+    <section class="terminal">
 
         <div id="chat">
-            <p>
-                <strong>J.A.R.V.I.S.:</strong>
-                Olá, senhor. Todos os sistemas estão operacionais.
-            </p>
+
+            <div class="message system">
+                <span>J.A.R.V.I.S.:</span>
+                Todos os sistemas estão operacionais, senhor.
+            </div>
+
         </div>
 
-        <div class="command-box">
+        <div class="command-line">
+
+            <span class="prompt">></span>
 
             <input
                 type="text"
                 id="command"
-                placeholder="Digite um comando..."
+                placeholder="Aguardando comando..."
                 autocomplete="off"
             >
 
             <button onclick="sendCommand()">
-                EXECUTAR
+                EXECUTE
             </button>
 
             <button onclick="voiceCommand()" class="voice">
-                🎙 VOZ
+                🎙
             </button>
 
         </div>
@@ -133,74 +186,112 @@
     </section>
 
 
+    <!-- Rodapé -->
     <footer>
-        ARTIFICIAL INTELLIGENCE SYSTEM • J.A.R.V.I.S.
+        J.A.R.V.I.S. SYSTEM • SECURE CONNECTION
     </footer>
 
 
     <script>
 
-        function sendCommand() {
+        const chat = document.getElementById("chat");
+        const input = document.getElementById("command");
 
-            const input = document.getElementById("command");
-            const chat = document.getElementById("chat");
+
+        function sendCommand() {
 
             const command = input.value.trim();
 
-            if (command === "") return;
+            if (!command) return;
 
-            const userMessage = document.createElement("p");
+
+            const userMessage = document.createElement("div");
+
+            userMessage.className = "message user";
 
             userMessage.innerHTML =
-                "<strong>SENHOR:</strong> " + command;
+                "<span>SENHOR:</span> " + command;
 
             chat.appendChild(userMessage);
 
-            const response = document.createElement("p");
 
-            response.innerHTML =
-                "<strong>J.A.R.V.I.S.:</strong> Comando recebido, senhor.";
+            const jarvisMessage = document.createElement("div");
 
-            chat.appendChild(response);
+            jarvisMessage.className = "message system";
+
+            jarvisMessage.innerHTML =
+                "<span>J.A.R.V.I.S.:</span> Comando recebido. Processando solicitação.";
+
+            chat.appendChild(jarvisMessage);
+
 
             input.value = "";
 
             chat.scrollTop = chat.scrollHeight;
+
         }
 
 
-        document.getElementById("command")
-            .addEventListener("keydown", function(event) {
+        input.addEventListener("keydown", function(event) {
 
-                if (event.key === "Enter") {
-                    sendCommand();
-                }
+            if (event.key === "Enter") {
 
-            });
+                sendCommand();
+
+            }
+
+        });
 
 
         function voiceCommand() {
 
-            if (!("webkitSpeechRecognition" in window)) {
+            const SpeechRecognition =
+                window.SpeechRecognition ||
+                window.webkitSpeechRecognition;
 
-                alert("Reconhecimento de voz não disponível neste navegador.");
+
+            if (!SpeechRecognition) {
+
+                alert(
+                    "Reconhecimento de voz não está disponível neste navegador."
+                );
+
                 return;
 
             }
 
-            const recognition = new webkitSpeechRecognition();
+
+            const recognition = new SpeechRecognition();
 
             recognition.lang = "pt-BR";
+
             recognition.start();
+
+
+            recognition.onstart = function() {
+
+                input.placeholder =
+                    "Ouvindo, senhor...";
+
+            };
+
 
             recognition.onresult = function(event) {
 
                 const text =
                     event.results[0][0].transcript;
 
-                document.getElementById("command").value = text;
+                input.value = text;
 
                 sendCommand();
+
+            };
+
+
+            recognition.onend = function() {
+
+                input.placeholder =
+                    "Aguardando comando...";
 
             };
 
