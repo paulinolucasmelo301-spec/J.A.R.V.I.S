@@ -317,21 +317,19 @@ main {
 
 
 /* =====================================================
-   NÚCLEO JARVIS
+   NÚCLEO J.A.R.V.I.S.
 ===================================================== */
 
 .core-system {
     position: relative;
-
     width: 420px;
     height: 420px;
 
     display: flex;
-
     justify-content: center;
     align-items: center;
 
-    filter: drop-shadow(0 0 25px rgba(0, 234, 255, .25));
+    z-index: 5;
 }
 
 
@@ -340,51 +338,29 @@ main {
 .orbit {
     position: absolute;
 
+    top: 50%;
+    left: 50%;
+
     border-radius: 50%;
 
-    border: 1px solid rgba(0, 234, 255, .8);
+    border: 2px solid #00eaff;
+
+    transform-origin: center;
 
     box-shadow:
-        0 0 10px rgba(0, 234, 255, .7),
-        inset 0 0 10px rgba(0, 234, 255, .15);
-}
+        0 0 10px #00eaff,
+        0 0 25px rgba(0, 234, 255, .6);
 
-
-.orbit::before,
-.orbit::after {
-    content: "";
-
-    position: absolute;
-
-    background: var(--cyan);
-
-    box-shadow: 0 0 12px var(--cyan);
-}
-
-
-.orbit::before {
-    width: 9px;
-    height: 9px;
-
-    top: -4px;
-    left: 50%;
-
-    border-radius: 50%;
-}
-
-
-.orbit::after {
-    width: 4px;
-    height: 25px;
-
-    bottom: -12px;
-    left: 50%;
+    pointer-events: none;
 }
 
 
 .orbit-1 {
     width: 390px;
     height: 390px;
+
+    margin-left: -195px;
+    margin-top: -195px;
 
     border-style: dashed;
 
@@ -393,30 +369,39 @@ main {
 
 
 .orbit-2 {
-    width: 330px;
-    height: 330px;
+    width: 320px;
+    height: 320px;
+
+    margin-left: -160px;
+    margin-top: -160px;
 
     animation: rotateReverse 12s linear infinite;
 }
 
 
 .orbit-3 {
-    width: 270px;
-    height: 270px;
+    width: 250px;
+    height: 250px;
 
-    border-width: 2px;
+    margin-left: -125px;
+    margin-top: -125px;
 
-    animation: rotate 9s linear infinite;
+    border-width: 3px;
+
+    animation: rotate 8s linear infinite;
 }
 
 
 .orbit-4 {
-    width: 215px;
-    height: 215px;
+    width: 185px;
+    height: 185px;
+
+    margin-left: -92.5px;
+    margin-top: -92.5px;
 
     border-style: dashed;
 
-    animation: rotateReverse 6s linear infinite;
+    animation: rotateReverse 5s linear infinite;
 }
 
 
@@ -425,88 +410,105 @@ main {
 .target-ring {
     position: absolute;
 
-    width: 185px;
-    height: 185px;
+    width: 165px;
+    height: 165px;
+
+    border: 1px solid rgba(0, 234, 255, .8);
 
     border-radius: 50%;
 
-    border: 1px solid rgba(0, 234, 255, .4);
+    z-index: 6;
 }
 
 
 .target-ring span {
     position: absolute;
 
-    width: 15px;
-    height: 1px;
+    display: block;
 
-    background: var(--cyan);
+    background: #00eaff;
 
-    box-shadow: 0 0 8px var(--cyan);
+    box-shadow: 0 0 10px #00eaff;
 }
 
 
 .target-ring span:nth-child(1) {
-    top: 0;
-    left: 50%;
+    width: 25px;
+    height: 2px;
+
+    top: -1px;
+    left: calc(50% - 12px);
 }
 
 
 .target-ring span:nth-child(2) {
-    bottom: 0;
-    left: 50%;
+    width: 25px;
+    height: 2px;
+
+    bottom: -1px;
+    left: calc(50% - 12px);
 }
 
 
 .target-ring span:nth-child(3) {
-    left: 0;
-    top: 50%;
-    transform: rotate(90deg);
+    width: 2px;
+    height: 25px;
+
+    left: -1px;
+    top: calc(50% - 12px);
 }
 
 
 .target-ring span:nth-child(4) {
-    right: 0;
-    top: 50%;
-    transform: rotate(90deg);
+    width: 2px;
+    height: 25px;
+
+    right: -1px;
+    top: calc(50% - 12px);
 }
 
 
-/* NÚCLEO */
+/* NÚCLEO LUMINOSO */
 
 .core {
     position: relative;
 
-    width: 115px;
-    height: 115px;
+    width: 120px;
+    height: 120px;
 
     border-radius: 50%;
 
-    display: flex;
+    z-index: 10;
 
+    display: flex;
     justify-content: center;
     align-items: center;
 
     background:
         radial-gradient(
             circle,
-            white 0%,
-            #9ffaff 8%,
-            var(--cyan) 20%,
-            #007f9c 43%,
-            #00212b 67%,
-            transparent 72%
+            #ffffff 0%,
+            #d9ffff 8%,
+            #00eaff 22%,
+            #0089a8 42%,
+            #004454 58%,
+            #00151c 72%,
+            transparent 73%
         );
 
-    box-shadow:
-        0 0 20px white,
-        0 0 45px var(--cyan),
-        0 0 90px var(--cyan),
-        0 0 150px rgba(0, 234, 255, .4);
+    border: 2px solid #00eaff;
 
-    animation: corePulse 2.5s ease-in-out infinite;
+    box-shadow:
+        0 0 15px #ffffff,
+        0 0 35px #00eaff,
+        0 0 70px #00eaff,
+        0 0 130px rgba(0, 234, 255, .8);
+
+    animation: corePulse 2s ease-in-out infinite;
 }
 
+
+/* CENTRO BRANCO */
 
 .core-center {
     width: 42px;
@@ -518,7 +520,7 @@ main {
     justify-content: center;
     align-items: center;
 
-    background: white;
+    background: #ffffff;
 
     color: #008ca8;
 
@@ -526,44 +528,68 @@ main {
     font-weight: bold;
 
     box-shadow:
-        0 0 10px white,
-        0 0 30px var(--cyan);
+        0 0 10px #ffffff,
+        0 0 25px #00eaff,
+        0 0 45px #00eaff;
+
+    z-index: 12;
 }
 
+
+.core-center span {
+    text-shadow: 0 0 5px #00eaff;
+}
+
+
+/* TEXTO */
 
 .core-info {
     position: absolute;
 
-    bottom: -35px;
+    bottom: 5px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
 
     text-align: center;
+
+    z-index: 15;
+
+    white-space: nowrap;
 }
 
 
 .core-info strong {
     display: block;
 
-    font-size: 14px;
+    color: #ffffff;
+
+    font-size: 15px;
 
     letter-spacing: 5px;
 
-    color: white;
-
-    text-shadow: 0 0 10px var(--cyan);
+    text-shadow:
+        0 0 8px #00eaff,
+        0 0 20px #00eaff;
 }
 
 
 .core-info span {
     display: block;
 
-    margin-top: 6px;
+    margin-top: 5px;
+
+    color: #00ff9d;
 
     font-size: 8px;
 
     letter-spacing: 3px;
 
-    color: var(--green);
-}
+    text-shadow: 0 0 8px #00ff9d;
+    }
+
+
 
 
 /* =====================================================
